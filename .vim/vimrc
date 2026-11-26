@@ -17,6 +17,8 @@ set incsearch
 set showmatch
 nnoremap <silent> <Esc> :nohlsearch<Bar>:echo<CR>
 let g:airline_powerline_fonts = 1
+set clipboard=unnamed
+set mouse=a
 
 "indentation rules
 filetype indent on
@@ -27,9 +29,6 @@ set expandtab
 set smartindent
 set autoindent
 
-"latex
-autocmd Filetype tex setl updatetime=1
-let g:livepreview_previewer = 'open -a Preview'
 
 "RG
 " --column: Show column number
@@ -47,14 +46,10 @@ command! -bang -nargs=* Find call fzf#vim#grep('rg --column --line-number --no-h
 "command! -bang -nargs=* Find call fzf#vim#grep('rg --column --line-number --no-heading --fixed-strings --ignore-case --no-ignore --hidden --follow --glob "!.git/*" --color "always" '.shellescape(<q-args>).'| tr -d "\017"', 1, <bang>0)
 
 "evil mode
-nnoremap <up>    <nop>
-nnoremap <down>  <nop>
-nnoremap <left>  <nop>
-nnoremap <right> <nop>
-inoremap <up>    <nop>
-inoremap <down>  <nop>
-inoremap <left>  <nop>
-inoremap <right> <nop>
+nnoremap <Up> :resize +2<CR>
+nnoremap <Down> :resize -2<CR>
+nnoremap <Left> :vertical resize -2<CR>
+nnoremap <Right> :vertical resize +2<CR>
 
 " ===============
 " Key mappings
@@ -129,11 +124,19 @@ Plug 'spf13/piv'
 Plug 'lumiliet/vim-twig'
 Plug 'lifepillar/vim-cheat40'
 Plug 'bling/vim-bufferline'
-Plug 'xuhdev/vim-latex-live-preview'
+"Plug 'xuhdev/vim-latex-live-preview'
 Plug 'yuttie/comfortable-motion.vim'
-Plug 'prettier/vim-prettier'
+" post install (yarn install | npm install) then load plugin only for editing supported files
+Plug 'prettier/vim-prettier', { 'do': 'yarn install --frozen-lockfile --production' }
 Plug 'junegunn/fzf', { 'dir': '~/.fzf', 'do': './install --all' }
 Plug 'junegunn/fzf.vim'
 call plug#end()
+
 colorscheme gruvbox
+"set background=light
 set background=dark
+if has('termguicolors')
+  set termguicolors
+endif
+
+let g:syntastic_html_tidy_quiet_messages = { "level" : "warnings" }

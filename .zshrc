@@ -1,5 +1,11 @@
-export EDITOR="vim"
+export EDITOR="nvim"
+# Use ESC to edit the current command line:
+autoload -U edit-command-line
+zle -N edit-command-line
+bindkey '\033' edit-command-line
+
 export PATH="/usr/local/bin:/usr/local/sbin:~/bin:$PATH"
+export PATH=”$HOME/.composer/vendor/bin:$PATH
 # --files: List files that would be searched but do not search
 # --no-ignore: Do not respect .gitignore, etc...
 # --hidden: Search hidden files and folders
@@ -18,6 +24,7 @@ export ZSH="/Users/rdrew/.oh-my-zsh"
 # to know which specific one was loaded, run: echo $RANDOM_THEME
 # See https://github.com/robbyrussell/oh-my-zsh/wiki/Themes
 ZSH_THEME="robbyrussell"
+ZSH_THEME="ys"
 
 # Set list of themes to pick from when loading at random
 # Setting this variable when ZSH_THEME=random will cause zsh to load
@@ -71,7 +78,7 @@ ZSH_THEME="robbyrussell"
 # Custom plugins may be added to ~/.oh-my-zsh/custom/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git z gulp node)
+plugins=(copybuffer git z gulp node aws-upload)
 
 source $ZSH/oh-my-zsh.sh
 
@@ -104,16 +111,23 @@ alias ohmyzsh="vim ~/.oh-my-zsh"
 alias lp="docker run --rm -v $(pwd):/app -w /app gpit2286/lilypond lilypond"
 alias abc="docker run --rm -v $(pwd):/app -w /app gpit2286/lilypond abc2ly"
 alias cl="clear"
-
-alias log="vim ~/Dropbox/robs_log.txt"
+alias drl="~/.composer/vendor/bin/drush"
 #alias ls="ls -lat"
 ##alias =""
 alias cat="bat"
 alias l="exa -lahF"
 alias find="fd"
 alias dotfiles="yadm"
-#alias =""
+alias cp="cp -riv"
+alias mv="mv -iv"
+alias mkdir="mkdir -vp"
+alias ld="lando drush"
+alias li="lando info"
+alias lc="lando composer"
+alias codesync="./deploy.sh"
+alias click="metropy --beat metronome\ sounds/Perc_Castanet_lo.wav --bar metronome\ sounds/Perc_Castanet_lo.wav 66"
 #alias pw="lpass show -c --password $(lpass ls  | fzf | awk '{print $(NF)}' | sed 's/\]//g')"
+alias metronome="open ~/code/experiments/robs_metronome/robs_metronome.html"
 
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"  # This loads nvm
@@ -124,3 +138,14 @@ export PATH="$PATH:$HOME/.rvm/bin"
 source "$HOME/.console/console.rc" 2>/dev/null
 
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+
+export PATH="$HOME/.yarn/bin:$HOME/.config/yarn/global/node_modules/.bin:$PATH"
+
+source /Users/rdrew/.config/broot/launcher/bash/br
+source /Users/rdrew/.oh-my-zsh/custom/plugins/fzf-tab/fzf-tab.plugin.zsh
+zstyle ':fzf-tab:*' fzf-command ftb-tmux-popup
+# Created by `pipx` on 2026-03-05 17:44:37
+export PATH="$PATH:/Users/rdrew/.local/bin"
+source /usr/local/share/chruby/chruby.sh
+source /usr/local/share/chruby/auto.sh
+chruby ruby
