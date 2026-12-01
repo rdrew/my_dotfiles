@@ -1,0 +1,47 @@
+# macOS home backup excludes - optimized for Lando + Vagrant + 1 TB home
+
+# Trash and temporary
+.Trash
+.Trash-*
+
+# macOS caches and logs
+Library/Caches
+Library/Logs
+Library/Saved Application State
+Library/Containers
+Library/Group Containers
+Library/Application Support
+Library/Preferences
+Library/Mail
+
+# Development junk
+.npm
+.nvm
+.rvm
+.cache
+.venv
+.idea
+.vscode
+__pycache__
+target
+*.log
+
+# Lando / Docker
+.lando
+.docker
+lando
+Library/Application Support/Lando
+Library/Preferences/Lando
+
+# Vagrant (you don't need these VMs/boxes)
+.vagrant
+.vagrant.d
+.vagrant.d/boxes
+.vagrant.d/tmp
+
+# Other common large temporary / regeneratable folders
+*.tmp
+.AppleDouble
+.LSOverride
+*.DS_Store
+node_modules/
