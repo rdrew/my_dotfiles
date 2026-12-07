@@ -149,3 +149,9 @@ export PATH="$PATH:/Users/rdrew/.local/bin"
 source /usr/local/share/chruby/chruby.sh
 source /usr/local/share/chruby/auto.sh
 chruby ruby
+
+# opencode
+export PATH=/Users/rdrew/.opencode/bin:$PATH
+
+# OpenCode Free API Providers
+[ -f ~/.zshrc.local ] && source ~/.zshrc.local
